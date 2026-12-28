@@ -1,0 +1,30 @@
+name: Something is broken
+description: The page, an export or a version did something it should not.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Please leave names, phone numbers and real resume text out of them.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it ourselves?
+      description: Steps from a template or the example resume work best.
+      placeholder: |
+        1. Open the example
+        2. Click…
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Firefox 140 on Windows 11
+    validations:
+      required: true

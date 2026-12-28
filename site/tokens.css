@@ -1,0 +1,242 @@
+/* Hatstand foundation, shared by the app and the site. Every value comes from a published system:
+   colour  Radix Colors, 12-step scales (1-2 backgrounds, 3-5 fills, 6-8 borders, 9-10 solids, 11-12 text)
+   brand   Loden, Hatstand's own green, on the same 12 steps. Neutrals are Radix sage, which is made to sit beside green
+   size    Primer control heights (24, 28, 32, 40, 48) and radii (3, 6, 12)
+   space   Atlassian 8px base (2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80)
+   depth   Atlassian levels: sunken canvas, default surface, raised page, overlay menus
+   motion  Carbon productive durations (70, 110, 150, 240 and 400ms), with one long-settling curve, --out, for anything that travels
+   icons   src/icons.ts: 20px grid, 1.5px round strokes, one toned part
+   access  WCAG 2.2 AA; 24px minimum targets, 2px focus outline */
+@import '@radix-ui/colors/sage.css';
+@import '@radix-ui/colors/indigo.css';
+@import '@radix-ui/colors/orange.css';
+@import '@radix-ui/colors/crimson.css';
+@import '@radix-ui/colors/cyan.css';
+@import '@radix-ui/colors/plum.css';
+@import '@radix-ui/colors/amber.css';
+@import '@radix-ui/colors/red.css';
+@import '@fontsource-variable/geist';
+
+:root {
+  /* Loden, the green felt good hats are made from. It means "yours to act on": actions, selection, focus and links. */
+  --brand-2: oklch(98.4% 0.006 158);
+  --brand-3: oklch(95.4% 0.023 158);
+  --brand-4: oklch(92% 0.038 158);
+  --brand-5: oklch(86.5% 0.06 158);
+  --brand-6: oklch(80.5% 0.068 158);
+  --brand-7: oklch(72.5% 0.07 158);
+  --brand-8: oklch(61% 0.082 158);
+  --brand-9: oklch(43% 0.084 158);
+  --brand-10: oklch(38% 0.078 158);
+  --brand-11: oklch(41.5% 0.081 158);
+  --brand-12: oklch(26% 0.038 158);
+  --surface: #fff;
+  --subtle: var(--sage-2);
+  --canvas: color-mix(in oklab, var(--sage-3), var(--brand-4) 40%);
+  --fill: var(--sage-3);
+  --fill-hover: var(--sage-4);
+  --fill-on: var(--sage-5);
+  --line: var(--sage-6);
+  --line-strong: var(--sage-9); /* Field borders need 3:1 against white. */
+  --text: var(--sage-12);
+  --muted: var(--sage-11);
+  --solid: var(--brand-9);
+  --solid-hover: var(--brand-10);
+  --solid-active: var(--brand-12);
+  --ink: var(--sage-12);
+  --accent: var(--brand-9);
+  --accent-text: var(--brand-11);
+  --accent-fill: var(--brand-3);
+  --accent-line: var(--brand-7);
+  --danger: var(--red-11);
+  --danger-fill: var(--red-3);
+  /* The colour of the open version. Master is neutral. */
+  --tag: var(--sage-9);
+  --tag-fill: var(--sage-3);
+  --tag-text: var(--sage-11);
+  --sans: 'Geist Variable', system-ui, sans-serif;
+  --r1: 3px;
+  --r2: 6px;
+  --r3: 12px;
+  --raised: 0 1px 1px #1a211e0f, 0 1px 3px #1a211e14;
+  --overlay: 0 0 0 1px #1a211e14, 0 4px 8px -2px #1a211e1a, 0 12px 28px -6px #1a211e2e;
+  --ease: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --enter: cubic-bezier(0, 0, 0.38, 0.9);
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --tone: var(--brand-5);
+  color-scheme: light;
+  accent-color: var(--accent);
+  caret-color: var(--accent);
+  scrollbar-color: var(--sage-8) transparent;
+  font-family: var(--sans);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+[data-tag='orange'] {
+  --tag: var(--orange-9);
+  --tag-fill: var(--orange-3);
+  --tag-text: var(--orange-11);
+}
+[data-tag='blue'] {
+  --tag: var(--indigo-9);
+  --tag-fill: var(--indigo-3);
+  --tag-text: var(--indigo-11);
+}
+[data-tag='crimson'] {
+  --tag: var(--crimson-9);
+  --tag-fill: var(--crimson-3);
+  --tag-text: var(--crimson-11);
+}
+[data-tag='cyan'] {
+  --tag: var(--cyan-9);
+  --tag-fill: var(--cyan-3);
+  --tag-text: var(--cyan-11);
+}
+[data-tag='plum'] {
+  --tag: var(--plum-9);
+  --tag-fill: var(--plum-3);
+  --tag-text: var(--plum-11);
+}
+[data-tag='amber'] {
+  --tag: var(--amber-9);
+  --tag-fill: var(--amber-3);
+  --tag-text: var(--amber-11);
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+::selection {
+  background: var(--brand-5);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+ul,
+ol {
+  list-style: none;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+kbd {
+  font: inherit;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tag);
+}
+[data-tag='none'] {
+  --tag: var(--sage-9);
+  --tag-fill: var(--sage-3);
+  --tag-text: var(--sage-11);
+}
+
+/* ---------- Icons ----------
+   One part of each icon carries the tone, and one part moves the way the action does: Export drops, Undo turns back, the bin opens. */
+.ic {
+  flex: none;
+  overflow: visible;
+}
+.ic .t {
+  fill: var(--tone);
+  transition: fill 110ms var(--ease);
+}
+.ic .m {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 240ms var(--out);
+}
+.i-trash .m {
+  transform-origin: 0 100%;
+}
+.i-open .m {
+  transform-origin: 50% 100%;
+}
+:disabled .ic,
+[aria-disabled='true'] .ic {
+  --tone: transparent;
+}
+:is(button:not(:disabled, [aria-disabled='true']), a, .item):is(:hover, [data-highlighted]),
+[role='option'][aria-selected='true'] {
+  & :is(.i-export, .i-down) .m {
+    transform: translateY(1.5px);
+  }
+  & :is(.i-up, .i-backup) .m {
+    transform: translateY(-1.5px);
+  }
+  & .i-next .m {
+    transform: translateX(2px);
+  }
+  & .i-undo .m {
+    transform: rotate(-16deg);
+  }
+  & .i-redo .m {
+    transform: rotate(16deg);
+  }
+  & :is(.i-plus, .i-close) .m {
+    transform: rotate(90deg);
+  }
+  & .i-edit .m {
+    transform: translate(-0.75px, 0.75px) rotate(-7deg);
+  }
+  & .i-copy .m {
+    transform: translate(1px, 1px);
+  }
+  & .i-home .m {
+    transform: translate(1px, -1px);
+  }
+  & .i-link .m {
+    transform: translate(-1px, 1px);
+  }
+  & .i-trash .m {
+    transform: translateY(-1px) rotate(-10deg);
+  }
+  & .i-open .m {
+    transform: skewX(-7deg);
+  }
+  & :is(.i-eye, .i-version) .m {
+    transform: scale(1.18);
+  }
+  & :is(.i-search, .i-zoomIn, .i-zoomOut) .m {
+    transform: scale(1.06) rotate(-6deg);
+  }
+  & :is(.i-pdf, .i-tex) .m {
+    transform: scale(1.12);
+  }
+  & .i-fit .m {
+    transform: translateY(1.25px);
+  }
+  & .i-fit .m.b {
+    transform: translateY(-1.25px);
+  }
+}
+/* Ticks are drawn, because something just finished. */
+:is(.i-saved, .i-done, .i-tick) .m {
+  stroke-dasharray: 1;
+  animation: draw 420ms var(--out);
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

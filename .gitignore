@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+
+# Your own resume for development. Never commit personal details.
+*.local.ts
+
+# Test output and logs
+tests/browser/out/
+*.log
+
+# Editors, operating systems and local tools
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/
+.impeccable/

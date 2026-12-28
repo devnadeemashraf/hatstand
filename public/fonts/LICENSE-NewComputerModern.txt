@@ -1,0 +1,12 @@
+New Computer Modern, version 7.0.1
+Copyright (c) 2019-2024 Antonis Tsolomitis
+
+This work is released under the GUST Font License:
+http://tug.org/fonts/licenses/GUST-FONT-LICENSE.txt
+
+The GUST Font License is the LaTeX Project Public License (LPPL), version 1.3c or later:
+http://www.latex-project.org/lppl.txt
+
+The .otf files in this folder are the unchanged fonts. The .woff2 files in ../webfonts are copies made for web browsers:
+compressed, and reduced to Latin, Greek and Cyrillic characters. For the complete fonts and their documentation, see
+https://ctan.org/pkg/newcomputermodern

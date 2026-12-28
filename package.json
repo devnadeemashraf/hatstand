@@ -1,0 +1,61 @@
+{
+  "name": "hatstand",
+  "version": "0.1.0",
+  "description": "A free, open-source resume builder. Type straight onto the finished page and keep a version for every job.",
+  "keywords": [
+    "resume",
+    "resume-builder",
+    "cv",
+    "cv-builder",
+    "typst",
+    "latex",
+    "local-first"
+  ],
+  "license": "AGPL-3.0-only",
+  "author": "Nadeem Ashraf",
+  "homepage": "https://github.com/devnadeemashraf/hatstand#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devnadeemashraf/hatstand.git"
+  },
+  "bugs": "https://github.com/devnadeemashraf/hatstand/issues",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"tests/unit/*.test.ts\"",
+    "test:browser": "node tests/browser/run.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run format:check && npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^6.0.1",
+    "@myriaddreamin/typst-ts-renderer": "^0.7.0",
+    "@myriaddreamin/typst-ts-web-compiler": "^0.7.0",
+    "@myriaddreamin/typst.ts": "^0.7.0",
+    "@radix-ui/colors": "^3.0.0",
+    "motion": "^15.0.3",
+    "radix-ui": "^1.10.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "fontverter": "^2.1.0",
+    "prettier": "^3.10.3",
+    "subset-font": "^2.10.0",
+    "typescript": "5.9",
+    "vite": "^8.4.6"
+  }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Free resume builder with a version for every job | Hatstand</title>
+<meta name="description" content="Free, open-source resume builder with no sign-up. Type straight onto the page, keep a version for every job, and export a clean PDF. Your details stay on your device.">
+<link rel="canonical" href="{{site}}/">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{site}}/">
+<meta property="og:title" content="One resume, tailored to every job">
+<meta property="og:description" content="Type straight onto your resume and keep a version for every job. Free, no sign-up.">
+<!--include:head-->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"{{site}}/#org","name":"Hatstand","url":"{{site}}/","logo":"{{site}}/icon-512.png"<!--if:repo-->,"sameAs":["{{url}}"]<!--end-->},
+{"@type":"WebSite","@id":"{{site}}/#site","url":"{{site}}/","name":"Hatstand","inLanguage":"en","publisher":{"@id":"{{site}}/#org"}},
+{"@type":"WebApplication","@id":"{{site}}/#app","name":"Hatstand","url":"{{site}}/app/","applicationCategory":"BusinessApplication","operatingSystem":"Any, in a web browser","browserRequirements":"Requires JavaScript and WebAssembly","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"{{site}}/og.png","license":"https://www.gnu.org/licenses/agpl-3.0.html","description":"A free, open-source resume builder where you type on the finished page and keep a version for every job.","featureList":["Edit directly on the page","One master resume with a version for each job","Years of experience that update themselves","Export to PDF and LaTeX","No account needed"]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no paid plan, no trial and no charge at the download button."}},
+{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. Open the editor and start typing. Your resume is saved in your own browser."}},
+{"@type":"Question","name":"Where does my resume go?","acceptedAnswer":{"@type":"Answer","text":"Nowhere. The page is drawn and the PDF is made on your device. Export a backup file if you want to move it to another computer."}},
+{"@type":"Question","name":"Can job application systems read the PDF?","acceptedAnswer":{"@type":"Answer","text":"The PDF contains real text in reading order, in a single column, not a picture of text. No tool can promise how every system behaves, so check the preview when a site offers one."}},
+{"@type":"Question","name":"Can I use it on my phone?","acceptedAnswer":{"@type":"Answer","text":"Partly. Export a backup from your computer and open it on your phone to read it, switch versions and export. Editing needs a bigger screen, because a full page of small type is hard to edit on a small one."}},
+{"@type":"Question","name":"Is it open source?","acceptedAnswer":{"@type":"Answer","text":"Yes, under the AGPL-3.0 licence. You can read the code, change it and run your own copy."}},
+{"@type":"Question","name":"Do I need to know LaTeX?","acceptedAnswer":{"@type":"Answer","text":"No. The Classic template has the look, and you only ever type words. You can still export a .tex file."}}]}
+]}</script>
+</head>
+<body class="home">
+<!--include:nav-->
+<main id="main">
+<section class="hero" aria-labelledby="h"><div class="wrap">
+<div class="open"><h1 id="h">One resume, <br>tailored to every&nbsp;job</h1>
+<div class="lead"><p>A free resume builder where you type straight onto the finished page. Keep a version for each job, and change shared details once.</p>
+<div class="cta"><a class="btn dark lg" href="/app/" data-start><span>Create my resume</span>{{icon:next}}</a><button class="btn lg" type="button" data-send hidden>Send to my laptop</button><a class="btn lg" href="/app/?start=example" data-example>Open the example</a></div>
+<p class="fine">Free. No account. Saved on your device.</p></div></div></div>
+<div class="wrap"><div class="stage" data-tag="blue">
+<div class="win" role="group" aria-label="Try the editor">
+<div class="winbar">{{mark}}<b>Juno Park</b><span>{{icon:edit}}Try it: this page is live</span></div>
+<div class="winside"><p id="vl">Versions</p><div role="group" aria-labelledby="vl"><button type="button" data-v="" data-tag="none" aria-pressed="false"><i class="dot"></i>Master</button><button type="button" data-v="studio" data-tag="blue" aria-pressed="true"><i class="dot"></i>Design studio</button><button type="button" data-v="cafe" data-tag="orange" aria-pressed="false"><i class="dot"></i>Café manager</button><button type="button" data-v="startup" data-tag="plum" aria-pressed="false"><i class="dot"></i>Startup</button></div></div>
+<div class="wincanvas"><div class="page">
+<p class="pn"><span data-f="name">Juno Park</span></p><p class="ph"><span data-f="headline" class="own">Graphic designer for print and screen</span></p><p class="pc"><span data-f="contact">juno@example.com · 01632 960 123 · Leeds, UK</span></p>
+<p class="ps">Experience</p>
+<p class="two"><span><b>Moss &amp; Co</b>, neighbourhood café and bakery</span><span>Jun 2021 – Present</span></p><p class="role"><span data-f="role">Shift lead, then designer</span></p>
+<ul><li data-row="b1"><span data-f="b1">Redrew the menu so people could order without asking, and cut the Saturday queue from 14 minutes to 6.</span></li><li data-row="b2" hidden><span data-f="b2">Trained nine new starters with a one-page guide that is still taped next to the till.</span></li><li data-row="b3"><span data-f="b3">Built the loyalty card that 300+ regulars now carry, from paper sketch to printed stack.</span></li></ul>
+<p class="ps">Projects</p>
+<p class="two"><span><b>Which Bus</b>, a timetable you can read while running</span><span>2024</span></p>
+<ul><li data-row="p1"><span data-f="p1">Tested on real bus stops with 12 strangers, then made the numbers bigger.</span></li></ul>
+</div></div>
+<div class="wininfo" aria-live="polite"><b id="it">Only in Design studio</b><p id="ix">The highlighted line belongs to this version. The other lines follow Master.</p><button type="button" class="btn sm" id="ir" hidden>Use Master’s</button></div>
+</div></div></div></section>
+
+<section class="once" aria-labelledby="once"><div class="wrap"><div class="intro"><h2 id="once">Change it once</h2><p>Versions follow your master resume. Edit a line there and it updates everywhere, except where you gave a version its own wording.</p></div>
+<div class="scroller" tabindex="0" role="region" aria-labelledby="once"><table class="grid" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><span class="sr">Line</span></th><th scope="col" role="columnheader"><i class="dot" data-tag="none"></i>Master</th><th scope="col" role="columnheader"><i class="dot" data-tag="blue"></i>Design studio</th><th scope="col" role="columnheader"><i class="dot" data-tag="orange"></i>Café manager</th><th scope="col" role="columnheader"><i class="dot" data-tag="plum"></i>Startup</th></tr></thead>
+<tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Contact</th><td role="cell" data-name="Master"><textarea aria-label="Contact in Master" data-m="contact" rows="2" autocomplete="off" spellcheck="false">juno@example.com · 01632 960 123</textarea></td><td role="cell" data-name="Design studio" data-c="studio.contact">juno@example.com · 01632 960 123</td><td role="cell" data-name="Café manager" data-c="cafe.contact">juno@example.com · 01632 960 123</td><td role="cell" data-name="Startup" data-c="startup.contact">juno@example.com · 01632 960 123</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Headline</th><td role="cell" data-name="Master"><textarea aria-label="Headline in Master" data-m="headline" rows="2" autocomplete="off" spellcheck="false">Designer who has also run a very busy café</textarea></td><td role="cell" data-name="Design studio" data-c="studio.headline" data-tag="blue" class="own">Graphic designer for print and screen</td><td role="cell" data-name="Café manager" data-c="cafe.headline" data-tag="orange" class="own">Café lead who makes busy mornings feel easy</td><td role="cell" data-name="Startup" data-c="startup.headline" data-tag="plum" class="own">Product designer who ships, then watches people use it</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Role</th><td role="cell" data-name="Master"><textarea aria-label="Role in Master" data-m="role" rows="2" autocomplete="off" spellcheck="false">Shift lead, then designer</textarea></td><td role="cell" data-name="Design studio" data-c="studio.role">Shift lead, then designer</td><td role="cell" data-name="Café manager" data-c="cafe.role" data-tag="orange" class="own">Shift lead</td><td role="cell" data-name="Startup" data-c="startup.role">Shift lead, then designer</td></tr></tbody></table></div></div></section>
+
+<section class="details" aria-labelledby="det"><div class="wrap"><h2 id="det">It takes care of the fiddly parts</h2>
+<div class="part"><h3>{{icon:years:24}}Years that count themselves</h3><p>Tell it when you started. The number on your resume is right today, and still right next year.</p>
+<div class="demo"><p class="since">Started <label class="sr" for="mo">Month</label><select id="mo"><option>January<option>February<option>March<option>April<option>May<option selected>June<option>July<option>August<option>September<option>October<option>November<option>December</select><label class="sr" for="yr">Year</label><select id="yr"></select></p><output for="mo yr" class="paperline"><b id="out">5 years</b> of making things clear for people in a hurry.</output><p class="fine" id="next">The number updates by itself.</p></div></div>
+<div class="part"><h3>{{icon:fit:24}}One page, without the fight</h3><p>When a line spills over, one button tightens spacing in the order people notice least. Text size goes last.</p>
+<div class="demo"><div class="fitpage" aria-hidden="true"><div class="flow"><b>Skills</b><p class="lv"><b>Design</b><span>Figma, Illustrator, paper prototypes</span></p><p class="lv"><b>People</b><span>Calm at 9am on a Saturday</span></p><b>Education</b><p class="ends"><b>Leeds Arts College</b><span>2018 – 2021</span></p><p>Graphic Design, First</p></div><span class="edge">Page 2</span></div><div class="fitbar"><button type="button" class="btn" id="fit" aria-pressed="false">Fit to one page</button><p class="fine" id="fits" role="status">2 pages</p></div></div></div>
+<div class="part"><h3>{{icon:keyboard:24}}Everything from the keyboard</h3><p>You can do everything without a mouse. Press Ctrl K and type what you want to do.</p>
+<div class="demo"><dl class="kb"><div><dt><kbd>Enter</kbd></dt><dd>New bullet</dd></div><div><dt><kbd>=</kbd></dt><dd>Insert years of experience</dd></div><div><dt><kbd>Alt</kbd> <kbd>↑</kbd></dt><dd>Move a line up</dd></div><div><dt><kbd>Ctrl</kbd> <kbd>K</kbd></dt><dd>Search every action</dd></div></dl></div></div>
+</div></section>
+
+<section class="type" aria-labelledby="type"><div class="wrap"><div class="intro"><h2 id="type">Typeset properly, without LaTeX</h2><p>Pages are set by Typst, a real typesetting engine running in your browser. Pick one of the <a href="/resume-templates/">resume templates</a> now and switch later; your words stay put. <a href="/latex-resume/">How it compares with LaTeX</a></p></div>
+<div class="sheets"><figure><img src="/img/classic.webp" width="1000" height="1080" alt="The example resume in the Classic template: a serif typeface with thin lines under each heading" loading="lazy" decoding="async"><figcaption>Classic</figcaption></figure><figure><img src="/img/plain.webp" width="1000" height="1080" alt="The example resume in the Plain template: a clean sans-serif with open spacing" loading="lazy" decoding="async"><figcaption>Plain</figcaption></figure><figure><img src="/img/bookish.webp" width="1000" height="1080" alt="The example resume in the Bookish template: a warm book typeface" loading="lazy" decoding="async"><figcaption>Bookish</figcaption></figure></div>
+<dl class="leave"><div><dt>{{icon:pdf:24}}PDF</dt><dd>One column of real text, named after you and the job.</dd></div><div><dt>{{icon:tex:24}}LaTeX</dt><dd>The same resume as a .tex file, if you want to take it further.</dd></div><div><dt>{{icon:backup:24}}Backup</dt><dd>Every version in one file, to open on another computer.</dd></div></dl></div></section>
+
+<section class="faq" aria-labelledby="faq"><div class="wrap"><h2 id="faq">Questions</h2><div><details open><summary>Is it really free?</summary><p>Yes. There is no paid plan, no trial and no charge at the download button.</p></details>
+<details><summary>Do I need an account?</summary><p>No. Open the editor and start typing. Your resume is saved in your own browser.</p></details>
+<details><summary>Where does my resume go?</summary><p>Nowhere. The page is drawn and the PDF is made on your device. Export a backup file if you want to move it to another computer.</p></details>
+<details><summary>Can job application systems read the PDF?</summary><p>The PDF contains real text in reading order, in a single column, not a picture of text. No tool can promise how every system behaves, so check the preview when a site offers one. <a href="/ats-friendly-resume/">How to make an ATS-friendly resume</a>.</p></details>
+<details><summary>Can I use it on my phone?</summary><p>Partly. Export a backup from your computer and open it on your phone to read it, switch versions and export. Editing needs a bigger screen, because a full page of small type is hard to edit on a small one.</p></details>
+<details><summary>Is it open source?</summary><p>Yes, under the AGPL-3.0 licence. You can read the code, change it and run your own copy. <a href="/open-source-resume-builder/">What that means for your resume</a>.</p></details>
+<details><summary>Do I need to know LaTeX?</summary><p>No. The Classic template has the look, and you only ever type words. You can still export a .tex file. <a href="/latex-resume/">See how it compares</a>.</p></details></div></div></section>
+<!--include:close-->
+</main>
+<!--include:foot-->
+<script type="module" src="/site/home.ts"></script>
+</body>
+</html>

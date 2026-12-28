@@ -1,0 +1,9 @@
+dist
+node_modules
+public
+package-lock.json
+.impeccable
+.claude
+# Static pages keep their spacing by hand, because spaces between tags show up on the page.
+*.html
+*.md
